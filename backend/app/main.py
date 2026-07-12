@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import health, incidents
+from app.api import auth, health, incidents
 from app.core.logging import configure_logging, get_logger
 
 configure_logging()
@@ -24,6 +24,7 @@ app.add_middleware(
 )
 
 app.include_router(health.router)
+app.include_router(auth.router)
 app.include_router(incidents.router)
 
 
