@@ -18,6 +18,7 @@ class Incident(Base):
     description = Column(Text)
     severity = Column(String(20), nullable=False, server_default="medium")
     status = Column(String(30), nullable=False, server_default="open", index=True)
+    service_name = Column(String(100), index=True)
     detected_metric = Column(String(100))
     detected_value = Column(Float)
     baseline_value = Column(Float)
